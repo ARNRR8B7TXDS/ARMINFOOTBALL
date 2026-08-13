@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فوتبالیستا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch-dark:#DFF0E1;
+    --pitch:#F3FBF2;
+    --pitch-line:#CBE6CD;
+    --card:#FFFFFF;
+    --chalk:#17301F;
+    --muted:#5E7C68;
+    --gold:#E0A62E;
+    --gold-dim:#B9861B;
+    --red:#C1453A;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:rgba(0,0,0,.2);}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      repeating-linear-gradient(90deg, var(--pitch) 0 80px, var(--pitch-dark) 80px 160px);
+    font-family:Tahoma, "Segoe UI", Arial, sans-serif;
+    color:var(--chalk);
+    -webkit-tap-highlight-color:rgba(0,0,0,.2);
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:24px 18px 60px;}
+
+  /* ===== AUTH SCREEN ===== */
+  #auth-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:linear-gradient(160deg, #CDEBD1 0%, #EAF6E8 35%, #FBF3DC 70%, #F5DFA6 100%);
+    background-size:300% 300%;
+    animation:gradientShift 10s ease infinite;
+    font-family:'Noto Nastaliq Urdu', Tahoma, serif;
+  }
+  @keyframes gradientShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  .auth-card{
+    background:linear-gradient(165deg, #FFFFFF 0%, #F7FBF3 100%);
+    border:1px solid var(--pitch-line);
+    border-radius:28px;
+    padding:36px 30px;
+    width:100%;
+    max-width:420px;
+    box-shadow:0 16px 40px rgba(23,48,31,.12);
+    animation:cardIn .5s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes cardIn{
+    0%{opacity:0;transform:translateY(24px) scale(.96);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+  }
+  .brand{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .brand .ball{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:88px;
+    height:88px;
+    font-size:50px;
+    margin-bottom:6px;
+    animation:spin360 3.5s linear infinite;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 4px 8px rgba(23,48,31,.2));
+  }
+  @keyframes spin360{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+  }
+  .brand h1{
+    margin:0;
+    padding-bottom:10px;
+    font-size:32px;
+    letter-spacing:1px;
+    font-weight:700;
+    background:linear-gradient(90deg, #C1453A, #2E5FA3);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:var(--gold);
+    line-height:2.2;
+  }
+  .brand p{
+    margin:10px 0 0;
+    font-size:17px;
+    color:var(--muted);
+  }
+  .tabs{
+    display:flex;
+    background:var(--pitch-dark);
+    border-radius:10px;
+    padding:4px;
+    margin-bottom:20px;
+  }
+  .tab-btn{
+    flex:1;
+    padding:9px 0;
+    background:none;
+    border:none;
+    color:var(--muted);
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:700;
+    border-radius:8px;
+    cursor:pointer;
+  }
+  .tab-btn.active{
+    background:var(--gold);
+    color:#231704;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:16px;
+    color:var(--muted);
+    margin-bottom:7px;
+  }
+  .field input{
+    width:100%;
+    padding:14px 14px;
+    border-radius:16px;
+    border:1px solid var(--pitch-line);
+    background:var(--pitch-dark);
+    color:var(--chalk);
+    font-family:inherit;
+    font-size:19px;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,166,46,.22);}
+  .primary-btn{
+    width:100%;
+    padding:16px 0;
+    background:linear-gradient(180deg, #F4CB6A 0%, var(--gold) 55%, var(--gold-dim) 100%);
+    color:#231704;
+    border:none;
+    border-radius:18px;
+    font-family:inherit;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:.5px;
+    cursor:pointer;
+    margin-top:8px;
+    box-shadow:
+      0 5px 0 #A67D1D,
+      0 8px 14px rgba(23,48,31,.2);
+    position:relative;
+    top:0;
+    transition:top .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  .primary-btn:hover{filter:brightness(1.06);}
+  .primary-btn:active{
+    top:4px;
+    box-shadow:
+      0 1px 0 #A67D1D,
+      0 2px 6px rgba(23,48,31,.18);
+  }
+  .primary-btn.shake{animation:shake .4s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}
+    60%{transform:translateX(-4px);}
+    80%{transform:translateX(4px);}
+  }
+  .auth-msg{
+    min-height:22px;
+    font-size:15px;
+    color:var(--red);
+    margin-top:12px;
+    text-align:center;
+  }
+  .hidden{display:none !important;}
+
+  /* ===== DASHBOARD ===== */
+  #dashboard header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--pitch-line);
+    margin-bottom:26px;
+  }
+  #dashboard header h1{
+    margin:0;
+    font-size:20px;
+    letter-spacing:1.5px;
+    color:var(--gold);
+  }
+  #dashboard header .who{
+    font-size:12.5px;
+    color:var(--muted);
+  }
+  .logout-btn{
+    background:var(--pitch-dark);
+    border:1px solid var(--pitch-line);
+    color:var(--muted);
+    padding:9px 16px;
+    border-radius:9px;
+    font-family:inherit;
+    font-size:12.5px;
+    cursor:pointer;
+    box-shadow:0 3px 0 rgba(23,48,31,.15);
+    position:relative;
+    top:0;
+    transition:top .1s ease, box-shadow .1s ease, border-color .15s, color .15s;
+  }
+  .logout-btn:hover{border-color:var(--red);color:var(--red);}
+  .logout-btn:active{top:2px;box-shadow:0 1px 0 rgba(23,48,31,.15);}
+
+  .board{
+    background:var(--card);
+    border:1px solid var(--pitch-line);
+    border-radius:14px;
+    padding:20px 20px 22px;
+    margin-bottom:22px;
+  }
+  .board h2{
+    margin:0 0 4px;
+    font-size:15px;
+    letter-spacing:1px;
+    color:var(--chalk);
+  }
+  .board .sub{
+    margin:0 0 16px;
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  /* squad grid */
+  .squad-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+    gap:10px;
+  }
+  .jersey{
+    background:var(--pitch-dark);
+    border:1px solid var(--pitch-line);
+    border-radius:10px;
+    padding:12px 10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+  }
+  .jersey .num{
+    width:30px;height:30px;flex:0 0 30px;
+    border-radius:50%;
+    background:var(--gold);
+    color:#231704;
+    font-weight:900;
+    font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .jersey .name{
+    font-size:13px;
+    font-weight:700;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .jersey input{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--gold);
+    color:var(--chalk);
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    padding:2px 0;
+  }
+  .jersey input:focus{outline:none;}
+
+  /* scoreboard */
+  .scoreboard{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:20px;
+  }
+  .sb-panel{
+    background:var(--pitch-dark);
+    border:1px solid var(--gold-dim);
+    border-radius:10px;
+    padding:16px;
+    text-align:center;
+  }
+  .sb-panel .sb-label{
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .sb-panel .sb-name{
+    font-size:15px;
+    font-weight:900;
+    color:var(--chalk);
+    margin-bottom:6px;
+    min-height:19px;
+  }
+  .sb-panel .sb-num{
+    font-family:"Courier New", monospace;
+    font-size:34px;
+    font-weight:900;
+    color:var(--gold);
+    letter-spacing:2px;
+  }
+
+  table.stats{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  table.stats th{
+    text-align:right;
+    color:var(--muted);
+    font-weight:700;
+    font-size:11.5px;
+    padding:8px 6px;
+    border-bottom:1px solid var(--pitch-line);
+  }
+  table.stats td{
+    padding:9px 6px;
+    border-bottom:1px solid var(--pitch-line);
+    vertical-align:middle;
+  }
+  table.stats tr:last-child td{border-bottom:none;}
+  .stat-cell{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    justify-content:center;
+  }
+  .stat-cell button{
+    width:24px;height:24px;
+    border-radius:6px;
+    border:1px solid var(--pitch-line);
+    background:var(--pitch-dark);
+    color:var(--chalk);
+    font-size:14px;
+    line-height:1;
+    cursor:pointer;
+  }
+  .stat-cell button:hover{border-color:var(--gold);color:var(--gold);}
+  .stat-cell .val{
+    min-width:18px;
+    text-align:center;
+    font-family:"Courier New", monospace;
+    font-weight:900;
+  }
+  .top-tag{
+    display:inline-block;
+    background:var(--gold);
+    color:#231704;
+    font-size:10px;
+    font-weight:900;
+    padding:1px 6px;
+    border-radius:5px;
+    margin-right:6px;
+  }
+  .warn{
+    font-size:11.5px;
+    color:var(--muted);
+    margin-top:10px;
+  }
+  @media (max-width:560px){
+    .scoreboard{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="ball">⚽</div>
+      <h1>فوتبالیستا</h1>
+      <p>برای ورود به صفحه تیم، وارد شوید</p>
+    </div>
+    <div id="login-form">
+      <div class="field">
+        <label>رمز عبور</label>
+        <input type="password" id="login-password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="primary-btn" onclick="doLogin()">ورود به سایت</button>
+    </div>
+
+    <div class="auth-msg" id="auth-msg"></div>
+  </div>
+</div>
+
+<div id="dashboard" class="hidden">
+  <div class="wrap">
+    <header>
+      <h1>فوتبالیستا</h1>
+      <button class="logout-btn" onclick="doLogout()">خروج</button>
+    </header>
+
+    <div class="board">
+      <h2>ترکیب تیم</h2>
+      <p class="sub">روی نام هر بازیکن کلیک کن تا ویرایشش کنی</p>
+      <div class="squad-grid" id="squad-grid"></div>
+    </div>
+
+    <div class="board">
+      <h2>آقای گل و پاس گل</h2>
+      <p class="sub">با دکمه‌های + و - آمار هر بازی رو ثبت کن</p>
+      <div class="scoreboard">
+        <div class="sb-panel">
+          <div class="sb-label">آقای گل تیم</div>
+          <div class="sb-name" id="top-scorer-name">—</div>
+          <div class="sb-num" id="top-scorer-num">0</div>
+        </div>
+        <div class="sb-panel">
+          <div class="sb-label">آقای پاس گل تیم</div>
+          <div class="sb-name" id="top-assist-name">—</div>
+          <div class="sb-num" id="top-assist-num">0</div>
+        </div>
+      </div>
+
+      <table class="stats">
+        <thead>
+          <tr>
+            <th>بازیکن</th>
+            <th style="text-align:center">گل</th>
+            <th style="text-align:center">پاس گل</th>
+          </tr>
+        </thead>
+        <tbody id="stats-body"></tbody>
+      </table>
+      <p class="warn">این اطلاعات بین همه کاربران این سایت مشترک است.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const SITE_PASSWORD = '13851385';
+let players = [];
+
+async function doLogin(){
+  const p = document.getElementById('login-password').value;
+  const msg = document.getElementById('auth-msg');
+  const btn = document.querySelector('.primary-btn');
+  msg.style.color = 'var(--red)';
+  if(!p){ msg.textContent='رمز عبور رو وارد کن.'; shakeBtn(btn); return; }
+  if(p !== SITE_PASSWORD){ msg.textContent='رمز عبور اشتباه است.'; shakeBtn(btn); return; }
+  document.getElementById('auth-screen').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  await loadPlayers();
+}
+
+function shakeBtn(btn){
+  if(!btn) return;
+  btn.classList.remove('shake');
+  void btn.offsetWidth;
+  btn.classList.add('shake');
+}
+
+function doLogout(){
+  document.getElementById('dashboard').classList.add('hidden');
+  document.getElementById('auth-screen').classList.remove('hidden');
+  document.getElementById('login-password').value='';
+}
+
+function defaultPlayers(){
+  const arr = [];
+  for(let i=1;i<=10;i++){
+    arr.push({id:i, name:'بازیکن '+i, goals:0, assists:0});
+  }
+  return arr;
+}
+
+async function loadPlayers(){
+  try{
+    const res = await window.storage.get('players', true);
+    players = res ? JSON.parse(res.value) : defaultPlayers();
+  }catch(e){
+    players = defaultPlayers();
+  }
+  renderAll();
+}
+
+async function savePlayers(){
+  try{
+    await window.storage.set('players', JSON.stringify(players), true);
+  }catch(e){}
+}
+
+function renderAll(){
+  renderSquad();
+  renderStats();
+}
+
+function renderSquad(){
+  const grid = document.getElementById('squad-grid');
+  grid.innerHTML = '';
+  players.forEach(pl => {
+    const div = document.createElement('div');
+    div.className = 'jersey';
+    div.innerHTML = `<div class="num">${pl.id}</div><div class="name" style="flex:1">${escapeHtml(pl.name)}</div>`;
+    div.onclick = () => editName(pl.id, div);
+    grid.appendChild(div);
+  });
+}
+
+function editName(id, container){
+  const pl = players.find(p => p.id === id);
+  container.innerHTML = `<div class="num">${pl.id}</div><input type="text" value="${escapeHtml(pl.name)}" style="flex:1">`;
+  const input = container.querySelector('input');
+  input.focus();
+  input.select();
+  const commit = async () => {
+    const val = input.value.trim();
+    pl.name = val || pl.name;
+    await savePlayers();
+    renderAll();
+  };
+  input.addEventListener('keydown', e => { if(e.key==='Enter') commit(); });
+  input.addEventListener('blur', commit);
+}
+
+function renderStats(){
+  const body = document.getElementById('stats-body');
+  body.innerHTML = '';
+  const topScorer = topPlayerBy('goals');
+  const topAssist = topPlayerBy('assists');
+
+  document.getElementById('top-scorer-name').textContent = topScorer && topScorer.goals>0 ? topScorer.name : '—';
+  document.getElementById('top-scorer-num').textContent = topScorer ? topScorer.goals : 0;
+  document.getElementById('top-assist-name').textContent = topAssist && topAssist.assists>0 ? topAssist.name : '—';
+  document.getElementById('top-assist-num').textContent = topAssist ? topAssist.assists : 0;
+
+  players.forEach(pl => {
+    const tr = document.createElement('tr');
+    const isTopScorer = topScorer && pl.id===topScorer.id && pl.goals>0;
+    const isTopAssist = topAssist && pl.id===topAssist.id && pl.assists>0;
+    tr.innerHTML = `
+      <td>${isTopScorer?'<span class="top-tag">گل</span>':''}${isTopAssist?'<span class="top-tag">پاس</span>':''}${escapeHtml(pl.name)}</td>
+      <td><div class="stat-cell">
+        <button onclick="changeStat(${pl.id},'goals',1)">+</button>
+        <span class="val">${pl.goals}</span>
+        <button onclick="changeStat(${pl.id},'goals',-1)">-</button>
+      </div></td>
+      <td><div class="stat-cell">
+        <button onclick="changeStat(${pl.id},'assists',1)">+</button>
+        <span class="val">${pl.assists}</span>
+        <button onclick="changeStat(${pl.id},'assists',-1)">-</button>
+      </div></td>
+    `;
+    body.appendChild(tr);
+  });
+}
+
+function topPlayerBy(field){
+  if(players.length===0) return null;
+  return players.reduce((best, p) => (p[field] > (best?best[field]:-1) ? p : best), null);
+}
+
+async function changeStat(id, field, delta){
+  const pl = players.find(p => p.id === id);
+  pl[field] = Math.max(0, pl[field] + delta);
+  await savePlayers();
+  renderStats();
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+</script>
+</body>
+</html>
